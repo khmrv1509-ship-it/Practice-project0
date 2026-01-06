@@ -1,0 +1,260 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My App</title>
+    <style>
+
+* {
+    text-decoration: none;
+}
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    width: 100px;
+    height: 100px;
+    border-radius: 30px;
+    background-image: url("{% static 'images/img.png' %}");
+    background-size: cover;
+    background-position: center;
+}
+
+.logo-text {
+    position: absolute;
+    top: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: red;
+    text-shadow: 1px 1px 2px #000;
+}
+
+
+h1 {
+background-color: brown;
+border: solid;
+border-radius: 15px;
+}
+
+.button-create {
+background-color: #ff4500;
+    color: #fff;
+    border: none;
+    padding: 5px 5px;
+    font-size: 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+.button-create:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  background-color: #e03e00;
+}
+
+
+.button-edit,
+.button-delete {
+    padding: 6px 10px;
+    font-size: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: Arial, sans-serif;
+}
+
+
+.button-edit {
+    background-color: #4caf50;
+    color: #fff;
+}
+
+.button-edit:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+
+.button-delete {
+    background-color: #f44336;
+    color: #fff;
+}
+
+.button-delete:hover {
+    background-color: #da190b;
+    transform: translateY(-2px);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+}
+
+.Sign-btn {
+background-color: white;
+border: 1px solid;
+padding: 5px 7px;
+margin-top: 5px;
+border-radius: 10px;
+transition: all 0.3s ease;
+color: #0079d3;
+}
+
+.Sign-btn:hover {
+background-color: #0079d3;
+color: #fff;
+}
+
+.Login-btn  {
+background-color: white;
+border: 1px solid;
+padding: 5px 7px;
+margin-top: 5px;
+border-radius: 10px;
+transition: all 0.3s ease;
+color: #0079d3;
+}
+
+.Login-btn:hover {
+background-color: #0079d3;
+color: #fff;
+}
+
+.post-card {
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px 10px;
+    margin: 8px 0;
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    color: #222;
+}
+
+.post-card h4 {
+    margin: 0 0 4px 0;
+    font-size: 14px;
+}
+
+.post-card p {
+    margin: 2px 0;
+    font-size: 12px;
+    color: #555;
+}
+
+
+.footer {
+    background-color: #1a1a1b;
+    color: #d7dadc;
+    text-align: center;
+    padding: 15px 0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    border-top: 1px solid #333;
+    margin-top: 400px;
+}
+
+.footer a {
+    color: #d7dadc;
+    text-decoration: none;
+    margin: 0 5px;
+    transition: color 0.3s;
+}
+
+.footer a:hover {
+    color: #ff4500;
+}
+
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.username {
+    font-size: 13px;
+    color: #555;
+    margin-right: 5px;
+}
+
+.btn {
+    padding: 5px 10px;
+    font-size: 13px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.btn-login {
+    color: #0079d3;
+    border-color: #0079d3;
+}
+
+.btn-login:hover {
+    background-color: #0079d3;
+    color: #fff;
+}
+
+.btn-signup {
+    background-color: #ff4500;
+    color: #fff;
+}
+
+.btn-signup:hover {
+    background-color: #e03e00;
+}
+
+.btn-create {
+    background-color: #ff4500;
+    color: #fff;
+}
+
+.btn-create:hover {
+    background-color: #e03e00;
+}
+
+.btn-logout {
+    color: #555;
+    border-color: #ccc;
+}
+
+.btn-logout:hover {
+    background-color: #f6f7f8;
+}
+</style>
+</head>
+<body>
+<header>
+     <a class="logo" href="#">
+        <span class="logo-text">fake-reddit</span>
+     </a>
+<div class="user-actions">
+  {% if user.is_authenticated %}
+    <span class="username">u/{{ user.username }}</span>
+    <a class="btn btn-create" href="{% url 'create_post_view' %}">Create</a>
+    <a class="btn btn-logout" href="{% url 'logout_view' %}">Logout</a>
+  {% else %}
+    <a class="btn btn-signup" href="{% url 'register_view' %}">Sign up</a>
+    <a class="btn btn-login" href="{% url 'login_view' %}">Login</a>
+  {% endif %}
+</div>
+
+</header>
+
+{% block content %}
+{% endblock %}
+<footer class="footer">
+ &copy;2025. My App
+
+</footer>
+</body>
+</html>
